@@ -1,8 +1,359 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Inicio";
+    Layout = "_Layout";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+    :root {
+        --bg: #0b0f0e;
+        --surface: #131918;
+        --border: #1e2724;
+        --accent: #b6f542;
+        --accent2: #42f5b6;
+        --text: #e8ede8;
+        --muted: #6b7a6b;
+        --card-user: #111a14;
+        --card-space: #0f1518;
+        --card-res: #17110f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* ── hero ── */
+    .hero {
+        position: relative;
+        padding: 80px 48px 64px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 60% 50% at 80% 30%, rgba(182,245,66,.08) 0%, transparent 70%),
+            radial-gradient(ellipse 40% 40% at 20% 80%, rgba(66,245,182,.05) 0%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid rgba(182,245,66,.25);
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 28px;
+        animation: fadeUp .5s ease both;
+    }
+
+    .hero-tag::before {
+        content: '';
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: pulse 2s infinite;
+    }
+
+    @@keyframes pulse {
+        0%,100% { opacity:1; transform:scale(1); }
+        50% { opacity:.4; transform:scale(1.4); }
+    }
+
+    .hero-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(56px, 8vw, 112px);
+        line-height: .94;
+        letter-spacing: -.01em;
+        color: var(--text);
+        animation: fadeUp .5s .1s ease both;
+    }
+
+    .hero-title span {
+        -webkit-text-stroke: 1.5px var(--accent);
+        color: transparent;
+    }
+
+    .hero-sub {
+        margin-top: 24px;
+        font-size: 15px;
+        color: var(--muted);
+        max-width: 440px;
+        line-height: 1.65;
+        animation: fadeUp .5s .2s ease both;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 48px;
+        animation: fadeUp .5s .3s ease both;
+    }
+
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+
+    .stat-num {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 36px;
+        color: var(--accent);
+        line-height: 1;
+    }
+
+    .stat-label { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+
+    /* ── cards ── */
+    .cards-section {
+        padding: 64px 48px;
+    }
+
+    .section-label {
+        font-size: 11px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 32px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .section-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .card {
+        position: relative;
+        border-radius: 16px;
+        padding: 36px 32px 32px;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        overflow: hidden;
+        transition: border-color .25s, transform .25s;
+        animation: fadeUp .5s ease both;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .card-user  { background: var(--card-user);  animation-delay: .1s; }
+    .card-space { background: var(--card-space); animation-delay: .2s; }
+    .card-res   { background: var(--card-res);   animation-delay: .3s; }
+
+    .card-user:hover  { border-color: var(--accent); }
+    .card-space:hover { border-color: var(--accent2); }
+    .card-res:hover   { border-color: #f5a442; }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity .3s;
+        pointer-events: none;
+    }
+
+    .card-user::before  { background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(182,245,66,.07), transparent); }
+    .card-space::before { background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(66,245,182,.07), transparent); }
+    .card-res::before   { background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(245,164,66,.07), transparent); }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+        width: 48px; height: 48px;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 22px;
+        margin-bottom: 24px;
+        flex-shrink: 0;
+    }
+
+    .card-user  .card-icon { background: rgba(182,245,66,.1);  border: 1px solid rgba(182,245,66,.2); }
+    .card-space .card-icon { background: rgba(66,245,182,.1);  border: 1px solid rgba(66,245,182,.2); }
+    .card-res   .card-icon { background: rgba(245,164,66,.1);  border: 1px solid rgba(245,164,66,.2); }
+
+    .card-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 32px;
+        letter-spacing: .02em;
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+
+    .card-user  .card-title { color: var(--accent); }
+    .card-space .card-title { color: var(--accent2); }
+    .card-res   .card-title { color: #f5a442; }
+
+    .card-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+        flex: 1;
+        margin-bottom: 28px;
+    }
+
+    .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pill {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .05em;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        background: transparent;
+        text-transform: uppercase;
+        transition: color .2s, border-color .2s;
+    }
+
+    .card:hover .pill { color: var(--text); border-color: rgba(255,255,255,.15); }
+
+    .card-arrow {
+        position: absolute;
+        top: 32px; right: 32px;
+        font-size: 20px;
+        opacity: 0;
+        transform: translate(-4px, 4px);
+        transition: opacity .25s, transform .25s;
+        color: var(--muted);
+    }
+
+    .card:hover .card-arrow { opacity: 1; transform: translate(0,0); }
+
+    /* ── footer strip ── */
+    .footer-strip {
+        border-top: 1px solid var(--border);
+        padding: 24px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .footer-strip p { font-size: 12px; color: var(--muted); }
+
+    .footer-strip a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+    @@keyframes fadeUp {
+        from { opacity:0; transform:translateY(18px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+
+    @@media (max-width: 768px) {
+        .hero { padding: 48px 24px 40px; }
+        .cards-section { padding: 40px 24px; }
+        .cards-grid { grid-template-columns: 1fr; }
+        .hero-stats { gap: 24px; flex-wrap: wrap; }
+        .footer-strip { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-tag">Sistema activo</div>
+    <h1 class="hero-title">Reserva<br><span>espacios</span></h1>
+    <p class="hero-sub">Gestiona usuarios, espacios deportivos y reservas desde un solo lugar. Rápido, claro y sin complicaciones.</p>
+
+    <div class="hero-stats">
+        <div class="stat-item">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Módulos</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">CRUD</span>
+            <span class="stat-label">Completo</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">MVC</span>
+            <span class="stat-label">ASP.NET Core</span>
+        </div>
+    </div>
+</section>
+
+<!-- CARDS -->
+<section class="cards-section">
+    <p class="section-label">Módulos del sistema</p>
+
+    <div class="cards-grid">
+
+        <!-- Usuarios -->
+        <a href="/User" class="card card-user">
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">👤</div>
+            <h2 class="card-title">Usuarios</h2>
+            <p class="card-desc">Administra los usuarios del sistema. Registra su documento, nombre, correo y teléfono. Validación de datos únicos incluida.</p>
+            <div class="card-actions">
+                <span class="pill">Ver todos</span>
+                <span class="pill">Crear</span>
+                <span class="pill">Editar</span>
+                <span class="pill">Eliminar</span>
+            </div>
+        </a>
+
+        <!-- Espacios -->
+        <a href="/Space" class="card card-space">
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">🏟️</div>
+            <h2 class="card-title">Espacios</h2>
+            <p class="card-desc">Gestiona los espacios deportivos disponibles: fútbol, baloncesto y piscina. Define nombre, tipo y capacidad máxima.</p>
+            <div class="card-actions">
+                <span class="pill">Ver todos</span>
+                <span class="pill">Crear</span>
+                <span class="pill">Editar</span>
+                <span class="pill">Eliminar</span>
+            </div>
+        </a>
+
+        <!-- Reservas -->
+        <a href="/Reservation" class="card card-res">
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">📅</div>
+            <h2 class="card-title">Reservas</h2>
+            <p class="card-desc">Crea y administra reservas de espacios. Controla estados: Activa, Cancelada o Finalizada. Solo las activas pueden modificarse.</p>
+            <div class="card-actions">
+                <span class="pill">Ver todas</span>
+                <span class="pill">Crear</span>
+                <span class="pill">Editar</span>
+                <span class="pill">Eliminar</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-strip">
+    <p>Sistema de Reservas · ASP.NET Core MVC · Entity Framework Core</p>
+    <p>Desarrollado por <a href="#">Tu Nombre</a></p>
 </div>
