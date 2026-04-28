@@ -1,0 +1,77 @@
+@model IEnumerable<PruebaCSharp.DTO.SpaceDTO.SpaceResponseDTO>  
+  
+<div class="row">  
+    <div class="col-md-12">  
+        <div class="card">  
+            <div class="card-body">  
+			  
+                @if (TempData["Success"] != null)  
+                {  
+                    <div class="alert alert-success">  
+                        @TempData["Success"]  
+                    </div>  
+                }  
+                @if (TempData["Error"] != null)  
+                {  
+                    <div class="alert alert-danger">  
+                        @TempData["Error"]  
+                    </div>  
+                }  
+				  
+                <a asp-action="Create" class="btn btn-primary mb-3">  
+                    Crear nuevo  
+                </a>  
+			  
+                <div class="table-responsive">  
+                    <table class="table table-sm table-striped table-hover">  
+                        <thead>  
+                        <tr>  
+                            <th>Nombre</th>  
+                            <th>Tipo de espacio</th>  
+                            <th>Capacidad</th>  
+                            <th>Acciones</th>  
+                        </tr>  
+                        </thead>  
+					  
+                        <tbody>  
+                        @foreach (var space in Model)  
+                        {  
+                            <tr>  
+                                <td>@space.Name</td>  
+                                <td>@space.TypeSpace</td>  
+                                <td>@space.Capacity</td> 
+                                <td>  
+                                    <form asp-action="Delete"  
+                                          asp-route-id="@space.Id"  
+                                          method="post"  
+                                          class="d-inline">  
+										  
+                                        <a asp-action="Show"  
+                                           asp-route-id="@space.Id"  
+                                           class="btn btn-sm btn-info">  
+                                            Detalles  
+                                        </a>  
+											  
+                                        <a asp-action="Edit"  
+                                           asp-route-id="@space.Id"  
+                                           class="btn btn-sm btn-warning">  
+                                            Editar  
+                                        </a>  
+											  
+                                        <button type="submit"  
+                                                class="btn btn-sm btn-danger">  
+                                            Eliminar  
+                                        </button>  
+										  
+                                    </form>  
+                                </td>  
+                            </tr>  
+                        }  
+                        </tbody>  
+                    </table>  
+                </div>  
+			  
+            </div>  
+        </div>  
+    </div>  
+</div>

@@ -1,0 +1,57 @@
+@model PruebaCSharp.DTO.ReservationDTO.ReservationResponseDTO
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <p><strong>Usuario:</strong> @Model.UserName</p>
+                <p><strong>Espacio:</strong> @Model.SpaceName</p>
+                <p><strong>Fecha:</strong> @Model.Date.ToString("dd/MM/yyyy")</p>
+                <p><strong>Hora de inicio:</strong> @Model.StartTime.ToString("HH:mm")</p>
+                <p><strong>Hora de fin:</strong> @Model.EndTime.ToString("HH:mm")</p>
+                <p>
+                    <strong>Estado:</strong>
+                    @if (Model.State == StateEnum.Activa)
+                    {
+                        <span class="badge bg-success">Activa</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">@Model.State</span>
+                    }
+                </p>
+                <p>
+                    <strong>Fecha de creación:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                </p>
+                <div class="d-flex gap-2 mt-3">
+                    <a class="btn btn-secondary btn-sm"
+                       asp-action="Index"
+                       asp-controller="Reservation">
+                        Volver
+                    </a>
+                    <a class="btn btn-warning btn-sm"
+                       asp-action="Edit"
+                       asp-controller="Reservation"
+                       asp-route-id="@Model.Id">
+                        Editar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

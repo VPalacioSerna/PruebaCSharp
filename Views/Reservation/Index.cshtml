@@ -1,0 +1,100 @@
+@model IEnumerable<PruebaCSharp.DTO.ReservationDTO.ReservationResponseDTO>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+                <a asp-action="Create" class="btn btn-primary mb-3">
+                    Crear nueva reserva
+                </a>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Espacio</th>
+                                <th>Fecha</th>
+                                <th>Hora inicio</th>
+                                <th>Hora fin</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var reservation in Model)
+                            {
+                                <tr>
+                                    <td>@reservation.UserName</td>
+                                    <td>@reservation.SpaceName</td>
+                                    <td>@reservation.Date</td>
+                                    <td>@reservation.StartTime</td>
+                                    <td>@reservation.EndTime</td>
+
+                                    <td>
+                                        @if (reservation.State.ToString() == "Activa")
+                                        {
+                                            <span class="badge bg-success">Activa</span>
+                                        }
+                                        else if (reservation.State.ToString() == "Cancelada")
+                                        {
+                                            <span class="badge bg-danger">Cancelada</span>
+                                        }
+                                        else if (reservation.State.ToString() == "Finalizada")
+                                        {
+                                            <span class="badge bg-secondary">Finalizada</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning">@reservation.State</span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <form asp-action="Delete"
+                                              asp-route-id="@reservation.Id"
+                                              method="post"
+                                              class="d-inline">
+
+                                            <a asp-action="Show"
+                                               asp-route-id="@reservation.Id"
+                                               class="btn btn-sm btn-info">
+                                                Detalles
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@reservation.Id"
+                                               class="btn btn-sm btn-warning">
+                                                Editar
+                                            </a>
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger">
+                                                Eliminar
+                                            </button>
+
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

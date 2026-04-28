@@ -1,0 +1,40 @@
+@model PruebaCSharp.DTO.SpaceDTO.SpaceResponseDTO
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["Success"]
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <p><strong>Nombre:</strong> @Model.Name</p>
+                <p><strong>Tipo de espacio:</strong> @Model.TypeSpace</p>
+                <p><strong>Capacidad:</strong> @Model.Capacity</p>
+                <p><strong>Fecha de creación:</strong> @Model.CreatedAt</p>
+
+                <a class="btn btn-secondary btn-sm"
+                   asp-action="Index">
+                    Volver
+                </a>
+                <a class="btn btn-warning btn-sm"
+                   asp-action="Edit"
+                   asp-route-Id="@Model.Id">
+                    Editar
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
